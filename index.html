@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>高中音樂班教學影片與講義</title>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --ink:#171a21; --muted:#5b6270;
+  --line:#d9dde5; --accent:#7a1f2b; --accent2:#b8862b; --accent-soft:#f7e8ea;
+  --gold-soft:#fbf2dd; --ok:#1d6b4f; --warn:#8a5a00; --warn-bg:#fdf3d7;
+  --shadow:0 10px 30px rgba(23,26,33,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#111318;--surface:#1b1e26;--surface2:#232733;--ink:#f0f1f4;--muted:#a7adb9;--line:#333947;
+  --accent:#e58a96;--accent2:#e3b75c;--accent-soft:#33202a;--gold-soft:#2e2a1c;--warn:#eec26a;--warn-bg:#332b16;
+  --shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#1a1d26 0%,#2b1620 58%,#4a1f28 100%);color:#f5f2ea}
+.hero-inner{max-width:1080px;margin:0 auto;padding:44px 18px 0;position:relative;z-index:2}
+.staff{position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 34px,#fff 34px 35px,transparent 35px 52px)}
+.hero h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,6vw,52px);line-height:1.2;margin:0 0 12px;font-weight:800}
+.hero p.lede{max-width:680px;margin:0 0 22px;color:#e8e2d4;font-size:16px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 14px;font-size:14px}
+.stat b{font-size:19px;color:#f2cd7e}
+.keys{display:flex;height:54px;position:relative;z-index:2}
+.keys i{flex:1;background:linear-gradient(#fff,#e9e7e0);border-right:1px solid #c9c6bb;position:relative}
+.keys i.b{background:linear-gradient(#26282f,#101116);flex:.62;height:34px;border:none;z-index:2;margin:0 -1.2%}
+@media(max-width:640px){.keys{height:40px}.keys i.b{height:25px}}
+
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+nav.toc a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+
+h2{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(22px,4vw,30px);margin:44px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:760px}
+.note{background:var(--warn-bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14.5px;margin:16px 0}
+.note b{color:var(--warn)}
+
+/* filters */
+.toolbar{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.search input{flex:1;border:none;background:none;color:var(--ink);font-size:16px;min-height:48px;outline:none;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#1a1214}}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:800;color:var(--accent2);line-height:1}
+.type{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--gold-soft);color:var(--warn);white-space:nowrap}
+.card h3{margin:0;font-size:18.5px;line-height:1.4}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.verify{background:var(--warn-bg);color:var(--warn)}
+.open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;
+  background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+@media (prefers-color-scheme: dark){.open{color:#1a1214}}
+.empty{display:none;text-align:center;color:var(--muted);padding:36px 0}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.step .phase{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accent2)}
+.step h3{margin:6px 0 8px;font-size:18px}
+.step ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
+.step .res{margin-top:12px;font-size:13.5px;background:var(--surface2);border-radius:10px;padding:8px 12px}
+
+/* table */
+.tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-size:13.5px}
+tr:last-child td{border-bottom:none}
+td .verify{color:var(--warn);font-weight:700;white-space:nowrap}
+@media(max-width:680px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:10px 0}
+  tr:last-child{border-bottom:none}
+  td{border:none;padding:4px 16px}
+  td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+  td:first-child{font-size:16px;font-weight:700}
+  td:first-child::before{display:none}
+}
+
+/* weekly + timer */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:18px}
+.day{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.day:last-of-type{border-bottom:none}
+.day b{flex:0 0 44px;color:var(--accent)}
+.day span{color:var(--muted)}
+.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#1a1214}}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.timer{font-family:"Noto Serif TC",serif;font-size:52px;font-weight:800;text-align:center;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.timer-label{text-align:center;color:var(--muted);font-size:14px;margin-bottom:8px}
+.presets{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.presets .chip{min-height:40px}
+footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="staff" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1>高中音樂班<br>教學影片與講義</h1>
+    <p class="lede">整理樂理、聽寫、視唱、和聲、音樂史與術科考古題資源，附中文摘要與原始連結，搭配三小科學習路線圖與每週練習計畫範本。</p>
+    <div class="hero-stats">
+      <span class="stat"><b>6</b> 個已收集來源</span>
+      <span class="stat"><b>6</b> 大學科分類＋入門指南</span>
+      <span class="stat"><b>4</b> 階段學習路線</span>
+      <span class="stat">配分 <b>需查證</b>（依當年度簡章）</span>
+    </div>
+  </div>
+  <div class="keys" aria-hidden="true">
+    <i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="頁面目錄">
+    <a href="#resources">資源清單</a>
+    <a href="#roadmap">三小科學習路線圖</a>
+    <a href="#subjects">術科考試科目對照表</a>
+    <a href="#weekly">每週練習計畫</a>
+  </nav>
+
+  <section id="resources">
+    <h2>教學影片與講義資源</h2>
+    <p class="sub">點分類或輸入關鍵字篩選。標示「需查證」者，內容或配分請以學校當年度招生簡章與官方公告為準，不要直接當作正式考古題或配分依據。</p>
+
+    <div class="toolbar">
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="搜尋：聽寫、和聲、五度圈、考古題…" aria-label="搜尋資源">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="依分類篩選"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">沒有符合的資源，換個關鍵字或分類試試。</p>
+
+    <div class="note"><b>目前缺口：</b>音樂史與視唱尚缺專門講義／教學影片，現有來源僅在入門介紹中提及；後續收集時優先補這兩類，並查證各校術科配分。</div>
+  </section>
+
+  <section id="roadmap">
+    <h2>三小科學習路線圖</h2>
+    <p class="sub">三小科指樂理、聽寫、視唱。建議順序：先把樂理基礎打穩，再分項練聽寫，接著視唱與即興，最後用考古題計時模擬、逐題檢討。</p>
+    <div class="road">
+      <article class="step">
+        <div class="phase">階段一</div>
+        <h3>樂理基礎</h3>
+        <ul>
+          <li>音程辨認與書寫、調號與音階</li>
+          <li>五度圈、調式、移調概念</li>
+          <li>節奏型與拍號，邊讀邊打拍</li>
+        </ul>
+        <div class="res">對應資源：④ NiceChord 好和弦書目、① 重點筆記</div>
+      </article>
+      <article class="step">
+        <div class="phase">階段二</div>
+        <h3>聽寫分項練習</h3>
+        <ul>
+          <li>節奏聽寫 → 音程辨認</li>
+          <li>單旋律 → 兩聲部</li>
+          <li>和絃辨認 → 和弦進行</li>
+        </ul>
+        <div class="res">對應資源：② 106 年南區聽寫考古題影片</div>
+      </article>
+      <article class="step">
+        <div class="phase">階段三</div>
+        <h3>視唱與即興</h3>
+        <ul>
+          <li>視譜演唱：先看調號、拍號再開口</li>
+          <li>固定音高與首調唱名並練</li>
+          <li>即興：用熟悉的音階與節奏型起步</li>
+        </ul>
+        <div class="res">對應資源：① 視譜演唱及即興、⑤ 三小科介紹</div>
+      </article>
+      <article class="step">
+        <div class="phase">階段四</div>
+        <h3>考古題模擬與檢討</h3>
+        <ul>
+          <li>計時作答，模擬正式考試節奏</li>
+          <li>錯題分類回補：音程／節奏／和聲</li>
+          <li>銜接大學術科題型，拉高難度</li>
+        </ul>
+        <div class="res">對應資源：③ 106 年大學術科聽寫、① 模擬考題（AI 模擬，僅供參考）</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="subjects">
+    <h2>術科考試科目對照表</h2>
+    <p class="sub">科目與練習重點整理自已收集來源；各科配分未查證，一律標示「需查證」，請以報考學校當年度簡章為準。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>科目</th><th>練習重點</th><th>對應資源</th><th>配分</th></tr></thead>
+        <tbody id="subjBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="weekly">
+    <h2>每週練習計畫範本</h2>
+    <p class="sub">範本僅供排程參考，請依個人主修／副修課表與程度調整；可複製成文字貼到筆記或行事曆。</p>
+    <div class="two">
+      <div class="panel">
+        <h3>一週安排（範本）</h3>
+        <div id="weekList"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="copyWeek" type="button">複製計畫文字</button>
+          <button class="btn" id="dlWeek" type="button">下載 .txt</button>
+        </div>
+        <p id="copyMsg" role="status" style="color:var(--ok);font-size:14px;margin:10px 0 0"></p>
+      </div>
+      <div class="panel">
+        <h3>練習計時器</h3>
+        <div class="timer" id="timer">25:00</div>
+        <div class="timer-label" id="timerLabel">專注練習一段，休息再繼續</div>
+        <div class="presets" id="presets"></div>
+        <div class="btnrow" style="justify-content:center">
+          <button class="btn primary" id="startBtn" type="button">開始</button>
+          <button class="btn" id="resetBtn" type="button">重設</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    資料來源為頁面所列 6 個公開連結，摘要為整理者撰寫；AI 模擬考題僅供練習參考，非官方考古題。各校術科科目與配分請查證當年度招生簡章。
+  </footer>
+</div>
+
+<script>
+var RESOURCES=[
+ {n:1,title:"高中音樂班重點筆記與模擬考題",type:"講義＋模擬考",
+  cats:["樂理","和聲","聽寫","視唱","術科考古題"],verify:"AI 模擬・僅供參考",
+  desc:"重點筆記搭配模擬考題：樂理及基礎和聲（120 分鐘）、聽音寫譜、視譜演唱及即興。題目為 AI 模擬生成，適合練作答節奏與自我檢測，但不是官方考古題，答案與難度需自行查證。",
+  url:"https://aiweiblog.com/music-mock-exam-01/"},
+ {n:2,title:"106 年南區高中音樂班聽寫考古題練習",type:"考古題＋影片",
+  cats:["聽寫","術科考古題"],
+  desc:"以 106 年南區高中音樂班聽寫考古題為練習素材，附 YouTube 影片分項練習：音程、節奏、單旋律、兩聲部、和絃辨認、和弦進行。可依弱項逐項刷題。",
+  url:"https://harmonytwe.wixsite.com/carynstudio/single-post/音樂班聽寫樂理考古題練習"},
+ {n:3,title:"106 年大學音樂術科聽寫試題",type:"術科考古題",
+  cats:["聽寫","術科考古題"],
+  desc:"106 年大學音樂術科考試聽寫試題整理。難度高於高中音樂班入學考，適合程度進階後銜接練習，或提前熟悉大學術科題型。",
+  url:"https://harmonytwe.wixsite.com/carynstudio/single-post/2017/02/22/106%E5%B9%B3%E5%A4%A7%E5%AD%B8%E9%9F%B3%E6%A8%82%E8%A1%93%E7%A7%91%E8%80%83%E8%A9%A6%E8%81%BD%E5%AF%AB%E8%A9%A6%E9%A1%8C-1"},
+ {n:4,title:"NiceChord 好和弦書目",type:"書目／講義延伸",
+  cats:["樂理","和聲"],
+  desc:"好和弦相關書目介紹，涵蓋音程、五度圈、調式與四部和聲。適合當樂理與基礎和聲的系統化教材延伸，搭配筆記整理重點。",
+  url:"https://pad.cite.com.tw/book?id=86355"},
+ {n:5,title:"音樂班三小科介紹",type:"入門介紹",
+  cats:["樂理","聽寫","視唱","入門指南"],
+  desc:"Threads 貼文介紹音樂班「三小科」（樂理、聽寫、視唱）各科在考什麼、平常怎麼練，適合剛開始準備、先建立整體概念時閱讀。",
+  url:"https://www.threads.com/@yuhan.piano/post/DWEYMHIk2xw"},
+ {n:6,title:"音樂班考試準備入門",type:"入門影片",
+  cats:["音樂史","視唱","樂理","入門指南"],verify:"配分需查證",
+  desc:"Instagram 短影片談音樂班考試準備，提及主修、副修、視唱、樂理、音樂史等科目與配分概念。影片中的配分未經查證，實際比例請以報考學校當年度簡章為準。",
+  url:"https://www.instagram.com/reel/DXN_FtvAE_g/"}
+];
+var CATS=["全部","樂理","聽寫","視唱","和聲","音樂史","術科考古題","入門指南"];
+var activeCat="全部",query="";
+
+var chipsEl=document.getElementById("chips");
+CATS.forEach(function(c){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.textContent=c;
+  b.setAttribute("aria-pressed",c===activeCat?"true":"false");
+  b.addEventListener("click",function(){
+    activeCat=c;
+    chipsEl.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x.textContent===c?"true":"false")});
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+document.getElementById("q").addEventListener("input",function(e){query=e.target.value.trim();render()});
+
+function render(){
+  var grid=document.getElementById("grid");grid.innerHTML="";
+  var list=RESOURCES.filter(function(r){
+    var okCat=activeCat==="全部"||r.cats.indexOf(activeCat)>-1;
+    var hay=r.title+r.desc+r.type+r.cats.join("");
+    return okCat&&(!query||hay.indexOf(query)>-1);
+  });
+  list.forEach(function(r){
+    var card=document.createElement("article");card.className="card";
+    var tags=r.cats.map(function(c){return '<span class="tag">'+c+"</span>"}).join("");
+    if(r.verify)tags+='<span class="tag verify">'+r.verify+"</span>";
+    card.innerHTML='<div class="top"><span class="num">0'+r.n+'</span><span class="type">'+r.type+"</span></div>"+
+      "<h3>"+r.title+"</h3><p>"+r.desc+'</p><div class="tags">'+tags+"</div>"+
+      '<a class="open" href="'+r.url+'" target="_blank" rel="noopener">開啟原始連結 ↗</a>';
+    grid.appendChild(card);
+  });
+  document.getElementById("empty").style.display=list.length?"none":"block";
+}
+render();
+
+var SUBJECTS=[
+ ["主修","主修樂器／聲樂曲目演奏，曲目與長度依簡章","⑥ 考試準備入門"],
+ ["副修","副修樂器（常見為鋼琴）基本演奏能力","⑥ 考試準備入門"],
+ ["視唱","視譜演唱、即興；先判讀調號與拍號","① 重點筆記、⑤ 三小科介紹、⑥ 入門影片"],
+ ["聽寫","音程、節奏、單旋律、兩聲部、和絃辨認、和弦進行","② 南區考古題影片、③ 大學術科試題"],
+ ["樂理","音程、五度圈、調式、調號與音階","④ 好和弦書目、① 重點筆記"],
+ ["基礎和聲","四部和聲寫作與和弦進行分析（與樂理同卷，120 分鐘）","④ 好和弦書目、① 模擬考題"],
+ ["音樂史","西洋／中國音樂史基礎知識（專門講義待補）","⑥ 入門影片（僅提及）"]
+];
+document.getElementById("subjBody").innerHTML=SUBJECTS.map(function(s){
+  return "<tr><td>"+s[0]+'</td><td data-l="練習重點">'+s[1]+'</td><td data-l="對應資源">'+s[2]+
+    '</td><td data-l="配分"><span class="verify">需查證</span></td></tr>';
+}).join("");
+
+var WEEK=[
+ ["週一","樂理：音程與五度圈複習＋習題 30 分鐘"],
+ ["週二","聽寫：節奏＋音程辨認（② 影片分項）30 分鐘"],
+ ["週三","視唱：視譜演唱 20 分鐘＋即興練習 10 分鐘"],
+ ["週四","和聲：四部和聲寫作 2 題＋訂正 40 分鐘"],
+ ["週五","聽寫：單旋律＋兩聲部（② 考古題）40 分鐘"],
+ ["週六","模擬：計時作答一回（① 模擬考或 ③ 大學術科題）＋檢討"],
+ ["週日","音樂史閱讀／整理錯題本；主修、副修曲目練習"]
+];
+document.getElementById("weekList").innerHTML=WEEK.map(function(d){
+  return '<div class="day"><b>'+d[0]+"</b><span>"+d[1]+"</span></div>";
+}).join("");
+function weekText(){
+  return "高中音樂班每週練習計畫（範本，可依課表調整）\n"+
+    WEEK.map(function(d){return d[0]+"："+d[1]}).join("\n");
+}
+document.getElementById("copyWeek").addEventListener("click",function(){
+  var msg=document.getElementById("copyMsg");
+  function done(){msg.textContent="已複製，可貼到筆記或行事曆。"}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(weekText()).then(done,function(){msg.textContent="複製失敗，請改用下載 .txt。"});
+  }else{msg.textContent="此瀏覽器不支援複製，請改用下載 .txt。"}
+});
+document.getElementById("dlWeek").addEventListener("click",function(){
+  var blob=new Blob([weekText()],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="音樂班每週練習計畫.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+
+/* timer */
+var total=25*60,left=total,tick=null;
+var timerEl=document.getElementById("timer"),labelEl=document.getElementById("timerLabel"),
+    startBtn=document.getElementById("startBtn");
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function show(){timerEl.textContent=fmt(left)}
+[15,25,40,60].forEach(function(min){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.textContent=min+" 分鐘";
+  b.setAttribute("aria-pressed",min===25?"true":"false");
+  b.addEventListener("click",function(){
+    stop();total=left=min*60;show();
+    labelEl.textContent="專注練習 "+min+" 分鐘，休息再繼續";
+    document.querySelectorAll("#presets .chip").forEach(function(x){
+      x.setAttribute("aria-pressed",x.textContent===min+" 分鐘"?"true":"false")});
+  });
+  document.getElementById("presets").appendChild(b);
+});
+function stop(){if(tick){clearInterval(tick);tick=null}startBtn.textContent="開始"}
+startBtn.addEventListener("click",function(){
+  if(tick){stop();labelEl.textContent="已暫停";return}
+  if(left<=0)left=total;
+  startBtn.textContent="暫停";labelEl.textContent="練習中…";
+  tick=setInterval(function(){
+    left--;show();
+    if(left<=0){stop();labelEl.textContent="時間到，休息一下，記錄今天的錯題。";left=0;show()}
+  },1000);
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  stop();left=total;show();labelEl.textContent="專注練習一段，休息再繼續";
+});
+show();
+</script>
+</body>
+</html>
